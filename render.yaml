@@ -1,0 +1,21 @@
+# Render.com Blueprint - Deploy both frontend + backend in one service
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: trade-ledger
+    runtime: node
+    region: oregon
+
+    # Build: install deps, build frontend, install backend
+    buildCommand: |
+      cd frontend && npm install && npm run build
+      cd ../backend && npm install
+
+    # Start: run Node server (serves API + static frontend)
+    startCommand: cd backend && node server.js
+
+    # Render sets PORT automatically
+    envVars:
+      - key: NODE_ENV
+        value: production
